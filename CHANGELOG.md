@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+
+## [0.6.0] - 2026-12-27
+
+### Added
+
+- Scan Twig templates for hardcoded UI text. Thanks @SaltGardenia (#16).
+- Text tools: `isolateLtrRuns`, `stripBidiControls`/`countBidiControls`, `convertDigits`, `detectTextDirection`, `normalizeArabicText`, and `extractPlaceholders`.
+
 ## [0.5.0] - 2026-12-27
 
 ### Fixed
