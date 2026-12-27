@@ -49,3 +49,24 @@ export function countBidiControls(value: string): {
     marks: count(/[\u200E\u200F\u061C]/g),
   };
 }
+
+export type DigitSystem = 'latin' | 'arabic-indic' | 'extended';
+const DIGIT_BASES: Record<DigitSystem, number> = {
+  latin: 0x0030, 'arabic-indic': 0x0660, extended: 0x06f0,
+};
+
+/**
+ * Convert every digit in a string to one digit system (Latin 0-9,
+ * Arabic-Indic ٠-٩, or Extended/Persian ۰-۹) — the fix for the
+ * mixed-systems and wrong-script findings. Non-digit characters,
+ * including Arabic letters, are untouched.
+ */
+export function convertDigits(value: string, target: DigitSystem): string {
+  const base = DIGIT_BASES[target];
+  return value.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]/g, (ch) => {
+    const code = ch.codePointAt(0) ?? 0x30;
+    const digit = code <= 0x39 ? code - 0x30
+      : code <= 0x0669 ? code - 0x0660 : code - 0x06f0;
+    return String.fromCodePoint(base + digit);
+  });
+}
