@@ -62,3 +62,5 @@ export {
   type RuleSetting,
   type Severity
 } from './types.js';
+
+export { isolateLtrRuns } from './text-tools.js';
