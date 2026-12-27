@@ -72,3 +72,5 @@ export { convertDigits, type DigitSystem } from './text-tools.js';
 export { detectTextDirection, type TextDirection } from './text-tools.js';
 
 export { normalizeArabicText, type NormalizeArabicOptions } from './text-tools.js';
+
+export { extractPlaceholders, type PlaceholderToken } from './text-tools.js';

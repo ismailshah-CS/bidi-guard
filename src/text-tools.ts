@@ -126,3 +126,32 @@ export function normalizeArabicText(
   if (yaAndTaMarbuta) out = out.replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
   return out;
 }
+
+export interface PlaceholderToken {
+  raw: string;
+  /** Variable name where the syntax has one (`name` in {{name}} / {name} / :name). */
+  name: string | null;
+  kind: 'double-brace' | 'brace' | 'laravel' | 'printf' | 'markup';
+  index: number;
+}
+
+const PLACEHOLDER_TOKEN_RE =
+  /\{\{\s*([\w.-]+)[^{}]*\}\}|\{\s*([\w.-]+)\s*(?:,(?:[^{}]|\{[^{}]*\})*)?\}|(?<=^|[\s([\"']):([A-Za-z_]\w*)|%(?:\d+\$)?[sdif]|<\/?[A-Za-z][^>]*>/g;
+
+/**
+ * List interpolation placeholders in a locale string, in order, with their
+ * kind and offset — the building block for placeholder-parity checks
+ * between locales and for editor highlighting.
+ */
+export function extractPlaceholders(value: string): PlaceholderToken[] {
+  const tokens: PlaceholderToken[] = [];
+  for (const m of value.matchAll(PLACEHOLDER_TOKEN_RE)) {
+    const raw = m[0];
+    const kind: PlaceholderToken['kind'] = raw.startsWith('{{') ? 'double-brace'
+      : raw.startsWith('{') ? 'brace'
+      : raw.startsWith(':') ? 'laravel'
+      : raw.startsWith('%') ? 'printf' : 'markup';
+    tokens.push({ raw, name: m[1] ?? m[2] ?? m[3] ?? null, kind, index: m.index ?? 0 });
+  }
+  return tokens;
+}
