@@ -64,3 +64,5 @@ export {
 } from './types.js';
 
 export { isolateLtrRuns } from './text-tools.js';
+
+export { countBidiControls, stripBidiControls, type StripBidiOptions } from './text-tools.js';

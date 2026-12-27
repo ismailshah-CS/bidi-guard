@@ -21,3 +21,31 @@ export function isolateLtrRuns(value: string): string {
     });
   }).join('');
 }
+
+const BIDI_CONTROLS = /[\u202A-\u202E\u2066-\u2069]/g;
+const BIDI_MARKS = /[\u200E\u200F\u061C]/g;
+
+export interface StripBidiOptions { /** Also remove LRM/RLM/ALM marks. Default false. */ marks?: boolean }
+
+/**
+ * Remove Unicode bidi control characters (embeddings, overrides and
+ * isolates) from untrusted or copied text — the Trojan-Source cleanup.
+ * Directional marks (LRM/RLM/ALM) are kept unless `marks: true`.
+ */
+export function stripBidiControls(value: string, options: StripBidiOptions = {}): string {
+  const withoutControls = value.replace(BIDI_CONTROLS, '');
+  return options.marks ? withoutControls.replace(BIDI_MARKS, '') : withoutControls;
+}
+
+/** Count bidi controls by family, for reporting before stripping. */
+export function countBidiControls(value: string): {
+  isolates: number; embeddings: number; overrides: number; marks: number;
+} {
+  const count = (re: RegExp) => (value.match(re) ?? []).length;
+  return {
+    isolates: count(/[\u2066-\u2069]/g),
+    embeddings: count(/[\u202A\u202B\u202C]/g),
+    overrides: count(/[\u202D\u202E]/g),
+    marks: count(/[\u200E\u200F\u061C]/g),
+  };
+}
