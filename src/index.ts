@@ -70,3 +70,5 @@ export { countBidiControls, stripBidiControls, type StripBidiOptions } from './t
 export { convertDigits, type DigitSystem } from './text-tools.js';
 
 export { detectTextDirection, type TextDirection } from './text-tools.js';
+
+export { normalizeArabicText, type NormalizeArabicOptions } from './text-tools.js';

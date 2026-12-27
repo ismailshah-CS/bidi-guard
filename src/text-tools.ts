@@ -97,3 +97,32 @@ export function detectTextDirection(value: string): TextDirection {
   }
   return { direction, rtlLetters, ltrLetters };
 }
+
+export interface NormalizeArabicOptions {
+  /** Remove tatweel/kashida (U+0640). Default true. */
+  tatweel?: boolean;
+  /** Remove harakat/diacritics. Default true. */
+  diacritics?: boolean;
+  /** Fold أ إ آ ٱ to ا. Default true. */
+  alefForms?: boolean;
+  /** Fold ى to ي and ة to ه. Default false (changes meaning in display text). */
+  yaAndTaMarbuta?: boolean;
+}
+
+/**
+ * Normalize Arabic text for search/comparison: strips tatweel and
+ * diacritics and folds alef variants, so "ٱلسَّلَامُ" matches "السلام".
+ * Intended for indexing and equality checks, not for display.
+ */
+export function normalizeArabicText(
+  value: string, options: NormalizeArabicOptions = {},
+): string {
+  const { tatweel = true, diacritics = true, alefForms = true,
+    yaAndTaMarbuta = false } = options;
+  let out = value;
+  if (tatweel) out = out.replace(/\u0640/g, '');
+  if (diacritics) out = out.replace(/[\u064B-\u0652\u0670]/g, '');
+  if (alefForms) out = out.replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
+  if (yaAndTaMarbuta) out = out.replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
+  return out;
+}
