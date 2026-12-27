@@ -70,3 +70,30 @@ export function convertDigits(value: string, target: DigitSystem): string {
     return String.fromCodePoint(base + digit);
   });
 }
+
+export interface TextDirection {
+  direction: 'rtl' | 'ltr' | 'neutral';
+  /** Strong RTL letters (Arabic/Hebrew scripts). */
+  rtlLetters: number;
+  /** Strong LTR letters (Latin and other LTR scripts). */
+  ltrLetters: number;
+}
+
+/**
+ * Detect paragraph direction the way Unicode bidi rule P2/P3 does: the
+ * first strong character decides. Placeholders are masked first so a
+ * leading `{{name}}` does not force LTR. Pure numbers/punctuation are
+ * `neutral` (callers should inherit the surrounding direction).
+ */
+export function detectTextDirection(value: string): TextDirection {
+  const masked = maskPlaceholders(value, ' ');
+  let rtlLetters = 0; let ltrLetters = 0;
+  let direction: TextDirection['direction'] = 'neutral';
+  for (const ch of masked) {
+    const isRtl = /\p{Script=Arabic}|\p{Script=Hebrew}/u.test(ch) && /\p{L}/u.test(ch);
+    const isLtr = /\p{L}/u.test(ch) && !isRtl;
+    if (isRtl) { rtlLetters += 1; if (direction === 'neutral') direction = 'rtl'; }
+    else if (isLtr) { ltrLetters += 1; if (direction === 'neutral') direction = 'ltr'; }
+  }
+  return { direction, rtlLetters, ltrLetters };
+}

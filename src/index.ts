@@ -68,3 +68,5 @@ export { isolateLtrRuns } from './text-tools.js';
 export { countBidiControls, stripBidiControls, type StripBidiOptions } from './text-tools.js';
 
 export { convertDigits, type DigitSystem } from './text-tools.js';
+
+export { detectTextDirection, type TextDirection } from './text-tools.js';
