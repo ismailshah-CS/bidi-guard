@@ -71,7 +71,7 @@ export function mergeConfig(base: Config, input: unknown): Config {
       throw new ConfigError('"rules" must be an object');
     }
     for (const [id, setting] of Object.entries(o.rules as Record<string, unknown>)) {
-      if (!(id in RULE_DEFAULTS)) throw new ConfigError(`Unknown rule "${id}"`);
+      if (!Object.hasOwn(RULE_DEFAULTS, id)) throw new ConfigError(`Unknown rule "${id}"`);
       if (!SETTINGS.includes(setting as RuleSetting)) {
         throw new ConfigError(`Rule "${id}" must be "error", "warn" or "off"`);
       }

@@ -16,7 +16,9 @@ export const PLURAL_CATEGORIES: Record<string, readonly PluralCategory[]> = {
 export const ALL_CATEGORIES: readonly PluralCategory[] = ['zero', 'one', 'two', 'few', 'many', 'other'];
 
 export function requiredCategories(lang: string): readonly PluralCategory[] | undefined {
-  return PLURAL_CATEGORIES[lang];
+  // Own-property check only: PLURAL_CATEGORIES["constructor"] would
+  // otherwise return the inherited Object constructor, not undefined.
+  return Object.hasOwn(PLURAL_CATEGORIES, lang) ? PLURAL_CATEGORIES[lang] : undefined;
 }
 
 export interface IcuPlural {

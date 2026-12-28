@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { analyze } from '../src/analyzer.js';
+import { ConfigError, DEFAULT_CONFIG, mergeConfig } from '../src/config.js';
 
 function makeProject(files: Record<string, string>): { dir: string; cleanup: () => void } {
   const dir = mkdtempSync(join(tmpdir(), 'bidi-guard-test-'));
@@ -173,6 +174,17 @@ describe('analyze() integration', () => {
       assert.ok(report.findings.some((f) => f.ruleId === 'locale/missing-key' && f.key === 'bye'));
     } finally {
       proj.cleanup();
+    }
+  });
+});
+
+describe('config prototype-lookup safety', () => {
+  it('rejects inherited Object.prototype names as unknown rules', () => {
+    for (const id of ['constructor', 'toString', '__proto__']) {
+      assert.throws(
+        () => mergeConfig(DEFAULT_CONFIG, { rules: { [id]: 'off' } }),
+        ConfigError,
+      );
     }
   });
 });

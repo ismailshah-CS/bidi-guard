@@ -6,6 +6,7 @@ import {
   hasExplicitLaravelSelectors,
   laravelPipeSegments,
   missingCategories,
+  requiredCategories,
   splitPluralSuffix
 } from '../src/plural.js';
 
@@ -47,5 +48,14 @@ describe('plural helpers', () => {
 
     const explicit = laravelPipeSegments('{0} لا عناصر | {1} عنصر | [2,*] :count عناصر');
     assert.equal(hasExplicitLaravelSelectors(explicit!), true);
+  });
+});
+
+describe('prototype-lookup safety', () => {
+  it('treats inherited Object.prototype names as unknown languages', () => {
+    for (const lang of ['constructor', 'toString', '__proto__']) {
+      assert.equal(requiredCategories(lang), undefined);
+      assert.deepEqual(missingCategories(['one'], lang), []);
+    }
   });
 });
