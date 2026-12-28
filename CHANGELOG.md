@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.1] - 2026-12-29
+
+### Fixed
+
+- Config rules named after inherited `Object.prototype` members
+  (`"constructor"`, `"toString"`, `"__proto__"`, ...) are now rejected with
+  a `ConfigError` instead of being silently accepted.
+- `requiredCategories()` / `missingCategories()` no longer crash on
+  inherited `Object.prototype` names passed as a language; they are treated
+  as unknown languages.
+
 ## [0.7.0] - 2026-12-29
 
 ### Added
