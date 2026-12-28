@@ -74,16 +74,16 @@ npm run demo
 
 ## Quick Start
 
-Install from GitHub (package is not yet published to npm):
+Install from npm:
 
 ```bash
-npm install -D github:mohmad-dev/bidi-guard
+npm install -D @mohmad-dev/bidi-guard
 ```
 
 Create a starter config (optional — works zero-config out of the box):
 
 ```bash
-npx bidi-guard --init
+npx @mohmad-dev/bidi-guard --init
 ```
 
 Run against your repository:
@@ -96,7 +96,7 @@ Run in GitHub Actions with inline PR annotations:
 
 ```yaml
 - name: Run bidi-guard
-  run: npx bidi-guard --format github
+  run: npx --yes @mohmad-dev/bidi-guard --format github
 ```
 
 ---
@@ -247,6 +247,14 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Related packages
+
+- [`@mohmad-dev/rtlguard`](https://www.npmjs.com/package/@mohmad-dev/rtlguard) — RTL / CSS logical-properties / bidi checker for CI (Next.js, React, Laravel)
+- [`@mohmad-dev/arabic-helpers-js`](https://www.npmjs.com/package/@mohmad-dev/arabic-helpers-js) — Arabic text & Egyptian/Saudi data helpers: phones, dates, slugs, EGP money, plurals
+- [`@mohmad-dev/egypt-id-js`](https://www.npmjs.com/package/@mohmad-dev/egypt-id-js) — parse & validate 14-digit Egyptian National IDs (الرقم القومي)
+- [`@mohmad-dev/shipproof`](https://www.npmjs.com/package/@mohmad-dev/shipproof) — pre-ship release gate: secret/manifest/CI audit with a verifiable proof receipt
+- [`@mohmad-dev/webhook-verify`](https://www.npmjs.com/package/@mohmad-dev/webhook-verify) — webhook signature verification for Stripe, GitHub, Shopify, Slack & more (Edge-ready)
 
 ## License
 

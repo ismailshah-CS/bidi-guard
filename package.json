@@ -19,7 +19,14 @@
     "qa",
     "ci",
     "cli",
-    "typescript"
+    "typescript",
+    "next-intl",
+    "react-i18next",
+    "translation-checker",
+    "arabic-pluralization",
+    "github-actions",
+    "nextjs",
+    "zero-dependency"
   ],
   "homepage": "https://github.com/mohmad-dev/bidi-guard",
   "bugs": "https://github.com/mohmad-dev/bidi-guard/issues",
