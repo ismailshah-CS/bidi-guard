@@ -4,6 +4,7 @@
 [![Node >=18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![ESM only](https://img.shields.io/badge/module-ESM%20only-yellow.svg)](#module-format-esm-only)
 
 Zero-dependency **Arabic i18n & bidirectional (bidi) QA** CLI and TypeScript library for CI.
 
@@ -98,6 +99,25 @@ Run in GitHub Actions with inline PR annotations:
 - name: Run bidi-guard
   run: npx --yes @mohmad-dev/bidi-guard --format github
 ```
+
+### Module format: ESM only
+
+`@mohmad-dev/bidi-guard` is **ESM only**. The library entry point is an ES
+module and there is no CommonJS build, so `require('@mohmad-dev/bidi-guard')`
+fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Use `import` instead:
+
+```ts
+import { analyze } from '@mohmad-dev/bidi-guard';
+```
+
+In a CommonJS project, load it with a dynamic import:
+
+```js
+const { analyze } = await import('@mohmad-dev/bidi-guard');
+```
+
+The CLI (`npx bidi-guard`) is unaffected and works from any project.
+Requires Node.js >= 18.
 
 ---
 
