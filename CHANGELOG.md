@@ -1,22 +1,18 @@
 # Changelog
 
-## Unreleased
+## [0.7.0] - 2026-12-29
 
 ### Added
 
-- Scan ERB templates for hardcoded UI text, skipping `<script>` and
-  `<style>` blocks.
+- Scan ERB templates (`.erb`) for hardcoded UI text, skipping
+  `<script>` and `<style>` blocks (#17).
 
 ### Fixed
 
 - Documented that the package is ESM only (no CommonJS build;
-  `require()` fails) in the README, with a dynamic-`import()` workaround
-  for CommonJS projects.
-- Added `publishConfig.access: "public"` and `sideEffects: false`.
-- Publish workflow now installs with `npm ci`, typechecks, publishes with
-  `--provenance`, and runs on Node 24 (npm >= 11.5.1) so it is ready for
-  npm trusted publishing once the trusted publisher is configured on
-  npmjs.com.
+  `require()` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`), with a
+  dynamic-`import()` workaround for CommonJS projects. Added
+  `publishConfig.access: "public"` and `sideEffects: false`.
 
 ## v0.6.1 — 2026-12-28
 
