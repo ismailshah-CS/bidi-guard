@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.1 — 2026-12-28
+
+- Docs/metadata: expanded npm keywords and description, and added
+  Related packages cross-links for discoverability. No runtime changes.
+
 All notable changes to this project will be documented in this file.
 
 
