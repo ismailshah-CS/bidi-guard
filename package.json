@@ -26,9 +26,11 @@
     "arabic-pluralization",
     "github-actions",
     "nextjs",
-    "zero-dependency"
+    "zero-dependency",
+    "arabic-i18n",
+    "locale-qa"
   ],
-  "homepage": "https://github.com/mohmad-dev/bidi-guard",
+  "homepage": "https://www.npmjs.com/package/@mohmad-dev/bidi-guard",
   "bugs": "https://github.com/mohmad-dev/bidi-guard/issues",
   "repository": {
     "type": "git",

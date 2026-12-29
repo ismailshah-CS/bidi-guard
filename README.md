@@ -1,5 +1,7 @@
 # bidi-guard (`@mohmad-dev/bidi-guard`)
 
+[![npm version](https://img.shields.io/npm/v/%40mohmad-dev%2Fbidi-guard)](https://www.npmjs.com/package/@mohmad-dev/bidi-guard) [![npm downloads](https://img.shields.io/npm/dm/%40mohmad-dev%2Fbidi-guard)](https://www.npmjs.com/package/@mohmad-dev/bidi-guard) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [![CI](https://github.com/mohmad-dev/bidi-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/mohmad-dev/bidi-guard/actions/workflows/ci.yml)
 [![Node >=18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
